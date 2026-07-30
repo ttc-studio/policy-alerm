@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getPolicy, getPolicyIds, getRelatedPolicies } from "@/lib/policies";
-import { catEmoji, catMeta, fileMeta } from "@/lib/categoryMeta";
+import { fileMeta } from "@/lib/categoryMeta";
+import { CategoryIcon, DownloadIcon, ExternalLinkIcon } from "@/components/icons";
 import { formatDate } from "@/lib/format";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -73,7 +74,7 @@ export default async function PolicyPage({ params }: Props) {
       : null;
 
   return (
-    <article>
+    <article className="mx-auto max-w-2xl">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -85,72 +86,77 @@ export default async function PolicyPage({ params }: Props) {
         />
       )}
 
-      {/* 공문서 머리글: 분류·문서번호 + 직인 */}
-      <div className="mb-4 flex items-start justify-between gap-4 border-b border-rule pb-4">
-        <div className="min-w-0">
-          <p className="doc-eyebrow mb-2">
-            {catEmoji(p.category)} {catMeta(p.category).full}
-          </p>
-          <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.7rem] text-muted">
-            <span>발행 {formatDate(p.published_at)}</span>
-            <span className="text-rule-strong">·</span>
-            <span className="break-all">문서 {p.id}</span>
-          </div>
+      {/* 헤더 카드: 분류·발행일 + 제목 + 부처 + 액션 */}
+      <header className="card p-5 sm:p-7">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <Link
+            href={`/category/${encodeURIComponent(p.category)}`}
+            className="inline-flex items-center gap-1 rounded-lg bg-seal-soft px-2 py-1 text-xs font-bold text-seal transition hover:bg-seal hover:text-white"
+          >
+            <CategoryIcon cat={p.category} className="h-3.5 w-3.5" />
+            {p.category}
+          </Link>
+          <time className="text-xs font-medium text-faint">
+            발행 {formatDate(p.published_at)}
+          </time>
         </div>
+
+        <h1 className="break-keep text-[1.45rem] font-extrabold leading-[1.4] tracking-tight text-ink sm:text-[1.7rem]">
+          {p.title}
+        </h1>
+
         {p.source ? (
           <Link
             href={`/source/${encodeURIComponent(p.source)}`}
             aria-label={`${p.source} 정책 모아보기`}
-            className="shrink-0"
+            className="mt-3 inline-block"
           >
             <Seal source={p.source} size="lg" />
           </Link>
         ) : null}
-      </div>
 
-      <h1 className="mb-5 text-[1.55rem] font-bold leading-snug tracking-tight text-ink sm:text-[1.85rem]">
-        {p.title}
-      </h1>
-
-      <div className="mb-7 flex flex-wrap gap-2">
-        <BookmarkButton policyId={p.id} />
-        <ShareButton
-          policyId={p.id}
-          title={p.title}
-          source={p.source}
-          publishedAt={p.published_at}
-          whatChanged={p.summary?.what_changed}
-          whenEffective={p.summary?.when_effective}
-        />
-        <a
-          href={p.source_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-[4px] border border-rule-strong bg-paper px-3 py-1.5 text-sm font-medium text-ink-soft hover:border-seal hover:text-seal"
-        >
-          원문 보기 ↗
-        </a>
-        {p.file_url && file && (
+        <div className="mt-5 flex flex-wrap gap-2">
+          <BookmarkButton policyId={p.id} />
+          <ShareButton
+            policyId={p.id}
+            title={p.title}
+            source={p.source}
+            publishedAt={p.published_at}
+            whatChanged={p.summary?.what_changed}
+            whenEffective={p.summary?.when_effective}
+          />
           <a
-            href={p.file_url}
+            href={p.source_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-[4px] border border-rule-strong bg-paper px-3 py-1.5 text-sm font-medium hover:border-seal"
-            style={{ color: file.color }}
+            className="inline-flex items-center gap-1.5 rounded-full bg-paper px-4 py-2 text-sm font-semibold text-ink-soft transition hover:bg-rule"
           >
-            {file.label} 첨부 ↓
+            <ExternalLinkIcon className="h-4 w-4" />
+            원문 보기
           </a>
-        )}
-      </div>
+          {p.file_url && file && (
+            <a
+              href={p.file_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-paper px-4 py-2 text-sm font-semibold transition hover:bg-rule"
+              style={{ color: file.color }}
+            >
+              <DownloadIcon className="h-4 w-4" />
+              {file.label} 첨부
+            </a>
+          )}
+        </div>
+      </header>
 
       {p.summary?.background && (
-        <p className="mb-5 rounded-lg border-l-4 border-seal bg-seal-soft px-4 py-3 text-[0.95rem] leading-relaxed text-ink-soft">
+        <p className="card mt-3 break-keep bg-seal-soft px-5 py-4 text-[0.95rem] leading-relaxed text-ink-soft shadow-none">
           {p.summary.background}
         </p>
       )}
 
       {p.summary && (
-        <div className="flex flex-col divide-y divide-rule border-y border-rule">
+        <div className="card mt-3 flex flex-col divide-y divide-rule px-5 sm:px-7">
           <Section title="무엇이 달라지나요" body={p.summary.what_changed} />
           <Section title="누가 영향을 받나요" body={p.summary.who_is_affected} />
           {p.summary.when_effective && (
@@ -158,12 +164,12 @@ export default async function PolicyPage({ params }: Props) {
           )}
           {p.summary.key_points && p.summary.key_points.length > 0 && (
             <div className="py-5">
-              <p className="doc-eyebrow mb-2.5">핵심 정리</p>
+              <p className="mb-2.5 text-[1.02rem] font-bold text-ink">핵심 정리</p>
               <ul className="flex flex-col gap-2 text-[0.95rem] leading-relaxed text-ink-soft">
                 {p.summary.key_points.map((kp, i) => (
                   <li key={i} className="flex gap-2.5">
-                    <span className="mt-px select-none text-seal">•</span>
-                    <span>{kp}</span>
+                    <span className="mt-px select-none font-bold text-seal">•</span>
+                    <span className="break-keep">{kp}</span>
                   </li>
                 ))}
               </ul>
@@ -174,12 +180,12 @@ export default async function PolicyPage({ params }: Props) {
 
       {/* 자가 체크 */}
       {p.summary?.eligibility && p.summary.eligibility.length > 0 && (
-        <div className="mt-5 rounded-lg border border-rule bg-surface p-5">
-          <p className="doc-eyebrow mb-3">나에게 해당되나요?</p>
+        <div className="card mt-3 p-5 sm:p-7">
+          <p className="mb-3 text-[1.02rem] font-bold text-ink">나에게 해당되나요?</p>
           <ul className="flex flex-col gap-2 text-[0.95rem] leading-relaxed text-ink-soft">
             {p.summary.eligibility.map((e, i) => (
               <li key={i} className="flex gap-2.5">
-                <span className="mt-0.5 select-none text-seal">✓</span>
+                <span className="mt-0.5 select-none font-bold text-seal">✓</span>
                 <span className="break-keep">{e}</span>
               </li>
             ))}
@@ -189,9 +195,9 @@ export default async function PolicyPage({ params }: Props) {
 
       {/* 신청 방법 */}
       {p.summary?.how_to_apply && (
-        <div className="mt-4">
-          <p className="doc-eyebrow mb-2">신청 방법·기간</p>
-          <p className="whitespace-pre-wrap text-[0.95rem] leading-[1.75] text-ink-soft">
+        <div className="card mt-3 p-5 sm:p-7">
+          <p className="mb-2 text-[1.02rem] font-bold text-ink">신청 방법·기간</p>
+          <p className="whitespace-pre-wrap break-keep text-[0.95rem] leading-[1.75] text-ink-soft">
             {p.summary.how_to_apply}
           </p>
         </div>
@@ -199,12 +205,12 @@ export default async function PolicyPage({ params }: Props) {
 
       {/* 용어 풀이 */}
       {p.summary?.glossary && p.summary.glossary.length > 0 && (
-        <div className="mt-5 rounded-lg bg-paper p-5">
-          <p className="doc-eyebrow mb-3">용어 풀이</p>
+        <div className="card mt-3 p-5 sm:p-7">
+          <p className="mb-3 text-[1.02rem] font-bold text-ink">용어 풀이</p>
           <dl className="flex flex-col gap-3">
             {p.summary.glossary.map((g, i) => (
               <div key={i}>
-                <dt className="text-[0.95rem] font-semibold text-ink">{g.term}</dt>
+                <dt className="text-[0.95rem] font-bold text-ink">{g.term}</dt>
                 <dd className="break-keep text-[0.92rem] leading-relaxed text-muted">
                   {g.definition}
                 </dd>
@@ -217,17 +223,15 @@ export default async function PolicyPage({ params }: Props) {
       {/* 자주 묻는 질문 (FAQPage 구조화데이터와 연동) */}
       {faq.length > 0 && (
         <div className="mt-6">
-          <p className="doc-eyebrow mb-3">자주 묻는 질문</p>
-          <div className="flex flex-col gap-3">
+          <p className="mb-3 text-[1.02rem] font-bold text-ink">자주 묻는 질문</p>
+          <div className="flex flex-col gap-2.5">
             {faq.map((f, i) => (
-              <details
-                key={i}
-                className="rounded-lg border border-rule bg-surface px-4 py-3"
-              >
-                <summary className="cursor-pointer break-keep text-[0.95rem] font-semibold text-ink">
-                  Q. {f.question}
+              <details key={i} className="card group px-5 py-4">
+                <summary className="cursor-pointer list-none break-keep text-[0.95rem] font-bold text-ink [&::-webkit-details-marker]:hidden">
+                  <span className="mr-1.5 text-seal">Q.</span>
+                  {f.question}
                 </summary>
-                <p className="mt-2 break-keep text-[0.93rem] leading-relaxed text-ink-soft">
+                <p className="mt-2.5 break-keep border-t border-rule pt-2.5 text-[0.93rem] leading-relaxed text-ink-soft">
                   {f.answer}
                 </p>
               </details>
@@ -237,14 +241,14 @@ export default async function PolicyPage({ params }: Props) {
       )}
 
       {/* 출처·면책 고지 — 가공 콘텐츠임을 명시해 신뢰도와 차별성을 더한다. */}
-      <p className="mt-4 rounded-md bg-paper px-3 py-2.5 text-xs leading-relaxed text-muted">
+      <p className="mt-4 px-1 text-xs leading-relaxed text-faint">
         이 요약은 {p.source ? `${p.source}의 ` : ""}보도자료를 시민이 이해하기 쉽게
         가공한 것으로 법적 효력이 없습니다. 정확한 신청 자격·기한 등은{" "}
         <a
           href={p.source_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-seal hover:underline"
+          className="font-semibold text-seal hover:underline"
         >
           원문
         </a>
@@ -261,8 +265,8 @@ export default async function PolicyPage({ params }: Props) {
 function Section({ title, body }: { title: string; body: string }) {
   return (
     <div className="py-5">
-      <p className="doc-eyebrow mb-2.5">{title}</p>
-      <p className="whitespace-pre-wrap text-[0.975rem] leading-[1.75] text-ink-soft">
+      <p className="mb-2 text-[1.02rem] font-bold text-ink">{title}</p>
+      <p className="whitespace-pre-wrap break-keep text-[0.95rem] leading-[1.75] text-ink-soft">
         {body}
       </p>
     </div>
