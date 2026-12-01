@@ -85,3 +85,4 @@ jobs:
           git add pipeline/pending_notify.json
           git diff --staged --quiet || git commit -m "chore: update notification state [skip ci]"
           git push
+# 저장소: ttc-studio/policy-alerm

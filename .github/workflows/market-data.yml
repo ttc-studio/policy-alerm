@@ -47,3 +47,4 @@ jobs:
           git commit -m "chore: update market data [skip ci]"
           git pull --rebase
           git push
+# 저장소: ttc-studio/policy-alerm

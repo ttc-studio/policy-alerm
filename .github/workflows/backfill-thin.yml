@@ -41,3 +41,4 @@ jobs:
           git commit -m "chore: re-summarize thin policies from attachments"
           git pull --rebase
           git push
+# 저장소: ttc-studio/policy-alerm
