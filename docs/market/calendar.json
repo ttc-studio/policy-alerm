@@ -1,35 +1,9 @@
 {
-  "updated_at": "2026-11-30T06:04:51.928997+09:00",
-  "today": "2026-11-30",
+  "updated_at": "2026-12-01T12:25:50.853525+09:00",
+  "today": "2026-12-01",
   "upcoming_days": 180,
   "momentum_days": 28,
   "upcoming": [
-    {
-      "effective_date": "2026-11",
-      "date_exact": false,
-      "policy_id": "중소벤처기업부-2026-11-13-00f45fcf",
-      "title": "중소기업도 메가프로젝트 공급망에 들어갈 기회가 생겨요",
-      "published_at": "2026-11-13",
-      "sectors": [
-        "반도체"
-      ],
-      "directions": {
-        "반도체": "긍정"
-      },
-      "impact": "높음",
-      "novelty": "신규",
-      "stage": "발표",
-      "figures": [
-        {
-          "label": "상생 재원",
-          "value": "2조 원"
-        },
-        {
-          "label": "지역성장펀드",
-          "value": "2조 원"
-        }
-      ]
-    },
     {
       "effective_date": "2026-12",
       "date_exact": false,
@@ -364,6 +338,30 @@
       ]
     },
     {
+      "sector": "증권",
+      "count": 2,
+      "high": 1,
+      "positive": 0,
+      "negative": 0,
+      "mixed": 2,
+      "policies": [
+        {
+          "policy_id": "금융위원회-2026-11-30-1ee90cd6",
+          "title": "증시 급변동에 대비해 증안펀드 자금이 들어가요",
+          "published_at": "2026-11-30",
+          "impact": "높음",
+          "direction": "혼재"
+        },
+        {
+          "policy_id": "재정경제부-2026-11-06-5b438917",
+          "title": "증권사 담보비율 3개월 면제, 9일부터 적용돼요",
+          "published_at": "2026-11-06",
+          "impact": "보통",
+          "direction": "혼재"
+        }
+      ]
+    },
+    {
       "sector": "반도체",
       "count": 1,
       "high": 1,
@@ -377,40 +375,6 @@
           "published_at": "2026-11-13",
           "impact": "높음",
           "direction": "긍정"
-        }
-      ]
-    },
-    {
-      "sector": "인터넷·플랫폼",
-      "count": 1,
-      "high": 0,
-      "positive": 0,
-      "negative": 1,
-      "mixed": 0,
-      "policies": [
-        {
-          "policy_id": "법제처-2026-11-02-2d6029e7",
-          "title": "11월부터 미신고 숙박 중개가 금지돼요",
-          "published_at": "2026-11-02",
-          "impact": "보통",
-          "direction": "부정"
-        }
-      ]
-    },
-    {
-      "sector": "증권",
-      "count": 1,
-      "high": 0,
-      "positive": 0,
-      "negative": 0,
-      "mixed": 1,
-      "policies": [
-        {
-          "policy_id": "재정경제부-2026-11-06-5b438917",
-          "title": "증권사 담보비율 3개월 면제, 9일부터 적용돼요",
-          "published_at": "2026-11-06",
-          "impact": "보통",
-          "direction": "혼재"
         }
       ]
     }
