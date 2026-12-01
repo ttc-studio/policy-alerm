@@ -68,7 +68,6 @@ import com.policyalarm.ui.components.CategoryChip
 import com.policyalarm.ui.components.CategoryIcon
 import com.policyalarm.ui.components.CommentCountBadge
 import com.policyalarm.ui.components.INTEREST_FILTER
-import com.policyalarm.ui.components.InlineAd
 import com.policyalarm.ui.components.PolicyAppIcon
 import com.policyalarm.ui.components.categoryColor
 import com.policyalarm.ui.theme.LocalAppColors
@@ -226,8 +225,6 @@ fun HomeScreen(
                 }
 
                 // 발행일이 같은 정책끼리 "오늘/어제/M월 D일 (요일)" 섹션 하나(흰 카드)로 묶는다.
-                var shown = 0
-                var adPlaced = false
                 dateGroups(state.policies).forEach { (label, groupItems) ->
                     item(key = "group-$label") {
                         PolicyGroup(
@@ -236,12 +233,6 @@ fun HomeScreen(
                             readIds = state.readIds,
                             onPolicyClick = onPolicyClick,
                         )
-                    }
-                    shown += groupItems.size
-                    // 피드 중간 인라인 광고 — 카드를 몇 장 본 뒤 섹션 사이에 한 번만, 북마크 모드 제외.
-                    if (!state.showBookmarks && !adPlaced && shown >= FEED_AD_AFTER) {
-                        adPlaced = true
-                        item(key = "feed-ad") { InlineAd(Modifier.padding(top = 8.dp)) }
                     }
                 }
                 if (!state.showBookmarks) {
@@ -279,9 +270,6 @@ fun HomeScreen(
     )
     }
 }
-
-/** 피드에서 이만큼의 정책을 보여준 뒤(섹션 경계에서) 인라인 광고를 한 번 넣는다. */
-private const val FEED_AD_AFTER = 5
 
 @Composable
 private fun TopIcon(

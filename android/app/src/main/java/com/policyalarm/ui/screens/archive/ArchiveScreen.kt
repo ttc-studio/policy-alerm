@@ -140,15 +140,13 @@ fun ArchiveScreen(
             }
         }
         }
-        // 메인 탭과 같은 하단 배너. 시스템 내비게이션 바와 겹치지 않게 인셋만큼 띄운다.
+        // 시스템 내비게이션 바와 겹치지 않게 인셋만큼 띄운다.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(c.bgSurface)
                 .navigationBarsPadding(),
-        ) {
-            com.policyalarm.ui.components.AdBanner(modifier = Modifier.fillMaxWidth())
-        }
+        )
     }
 }
 

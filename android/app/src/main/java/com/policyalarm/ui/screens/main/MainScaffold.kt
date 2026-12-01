@@ -57,7 +57,6 @@ import com.policyalarm.ui.theme.LocalAppColors
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.policyalarm.ui.components.AdBanner
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -132,7 +131,6 @@ fun MainScaffold(
                 )
             }
         }
-        AdBanner(modifier = Modifier.fillMaxWidth())
         BottomTabs(active = tab, onSelect = { tab = it }, badge = unreadCount)
     }
 }
