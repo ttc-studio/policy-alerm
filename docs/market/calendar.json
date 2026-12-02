@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T22:46:28.967659+09:00",
-  "today": "2026-12-02",
+  "updated_at": "2026-12-03T01:03:27.921443+09:00",
+  "today": "2026-12-03",
   "upcoming_days": 180,
   "momentum_days": 28,
   "upcoming": [
@@ -294,11 +294,11 @@
   "momentum": [
     {
       "sector": "건설",
-      "count": 4,
+      "count": 3,
       "high": 0,
       "positive": 3,
       "negative": 0,
-      "mixed": 1,
+      "mixed": 0,
       "policies": [
         {
           "policy_id": "국토교통부-2026-11-26-92ef87e2",
@@ -320,13 +320,6 @@
           "published_at": "2026-11-12",
           "impact": "보통",
           "direction": "긍정"
-        },
-        {
-          "policy_id": "국토교통부-2026-11-04-195f7986",
-          "title": "분양가 25%만 내고 입주하는 지분적립형 주택 나와요",
-          "published_at": "2026-11-04",
-          "impact": "보통",
-          "direction": "혼재"
         }
       ]
     },
