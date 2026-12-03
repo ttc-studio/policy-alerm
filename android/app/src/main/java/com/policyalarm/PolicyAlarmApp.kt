@@ -3,6 +3,7 @@ package com.policyalarm
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import com.google.android.gms.ads.MobileAds
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.messaging.FirebaseMessaging
@@ -17,6 +18,7 @@ class PolicyAlarmApp : Application() {
         super.onCreate()
         FirebaseApp.initializeApp(this)
         createNotificationChannel()
+        MobileAds.initialize(this) {}
         syncFcmTokenOnAuthReady()
     }
 
