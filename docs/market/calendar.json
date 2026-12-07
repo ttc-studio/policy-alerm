@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T15:45:33.142861+09:00",
+  "updated_at": "2026-12-07T17:31:58.338472+09:00",
   "today": "2026-12-07",
   "upcoming_days": 180,
   "momentum_days": 28,
@@ -368,6 +368,23 @@
           "policy_id": "중소벤처기업부-2026-11-13-00f45fcf",
           "title": "중소기업도 메가프로젝트 공급망에 들어갈 기회가 생겨요",
           "published_at": "2026-11-13",
+          "impact": "높음",
+          "direction": "긍정"
+        }
+      ]
+    },
+    {
+      "sector": "은행",
+      "count": 1,
+      "high": 1,
+      "positive": 1,
+      "negative": 0,
+      "mixed": 0,
+      "policies": [
+        {
+          "policy_id": "금융위원회-2026-12-07-2ed4494c",
+          "title": "신산업 창업 대출·펀드 손실, 면책 범위가 넓어져요",
+          "published_at": "2026-12-07",
           "impact": "높음",
           "direction": "긍정"
         }
