@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T18:31:03.869000+09:00",
+  "updated_at": "2026-12-09T20:32:44.540556+09:00",
   "today": "2026-12-09",
   "upcoming_days": 180,
   "momentum_days": 28,
@@ -33,6 +33,32 @@
         {
           "label": "부실 우려 대출",
           "value": "16.4조원"
+        }
+      ]
+    },
+    {
+      "effective_date": "2026-12",
+      "date_exact": false,
+      "policy_id": "청와대-2026-12-09-4d3f8327",
+      "title": "영등포 쪽방촌, 공공주택으로 이주가 이어져요",
+      "published_at": "2026-12-09",
+      "sectors": [
+        "건설"
+      ],
+      "directions": {
+        "건설": "긍정"
+      },
+      "impact": "보통",
+      "novelty": "확대",
+      "stage": "시행",
+      "figures": [
+        {
+          "label": "공급",
+          "value": "846호"
+        },
+        {
+          "label": "착공 계획",
+          "value": "4396호"
         }
       ]
     },
@@ -320,9 +346,9 @@
   "momentum": [
     {
       "sector": "건설",
-      "count": 4,
+      "count": 5,
       "high": 1,
-      "positive": 4,
+      "positive": 5,
       "negative": 0,
       "mixed": 0,
       "policies": [
@@ -331,6 +357,13 @@
           "title": "2027년 공공임대 21만 8천호, 청년 월세 20만원 지원",
           "published_at": "2026-12-03",
           "impact": "높음",
+          "direction": "긍정"
+        },
+        {
+          "policy_id": "청와대-2026-12-09-4d3f8327",
+          "title": "영등포 쪽방촌, 공공주택으로 이주가 이어져요",
+          "published_at": "2026-12-09",
+          "impact": "보통",
           "direction": "긍정"
         },
         {
