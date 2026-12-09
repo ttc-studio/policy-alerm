@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T22:15:21.629634+09:00",
-  "today": "2026-12-09",
+  "updated_at": "2026-12-10T00:13:05.301938+09:00",
+  "today": "2026-12-10",
   "upcoming_days": 180,
   "momentum_days": 28,
   "upcoming": [
@@ -33,32 +33,6 @@
         {
           "label": "부실 우려 대출",
           "value": "16.4조원"
-        }
-      ]
-    },
-    {
-      "effective_date": "2026-12",
-      "date_exact": false,
-      "policy_id": "국토교통부-2026-11-04-195f7986",
-      "title": "분양가 25%만 내고 입주하는 지분적립형 주택 나와요",
-      "published_at": "2026-11-04",
-      "sectors": [
-        "건설"
-      ],
-      "directions": {
-        "건설": "혼재"
-      },
-      "impact": "보통",
-      "novelty": "신규",
-      "stage": "발표",
-      "figures": [
-        {
-          "label": "공급",
-          "value": "284세대"
-        },
-        {
-          "label": "분양가",
-          "value": "25%"
         }
       ]
     },
@@ -111,6 +85,32 @@
         {
           "label": "착공 계획",
           "value": "4396호"
+        }
+      ]
+    },
+    {
+      "effective_date": "2026-12",
+      "date_exact": false,
+      "policy_id": "국토교통부-2026-11-04-195f7986",
+      "title": "분양가 25%만 내고 입주하는 지분적립형 주택 나와요",
+      "published_at": "2026-11-04",
+      "sectors": [
+        "건설"
+      ],
+      "directions": {
+        "건설": "혼재"
+      },
+      "impact": "보통",
+      "novelty": "신규",
+      "stage": "발표",
+      "figures": [
+        {
+          "label": "공급",
+          "value": "284세대"
+        },
+        {
+          "label": "분양가",
+          "value": "25%"
         }
       ]
     },
@@ -173,9 +173,9 @@
     {
       "effective_date": "2027-01-01",
       "date_exact": true,
-      "policy_id": "국토교통부-2026-08-20-af3e4509",
-      "title": "낡은 건물 리모델링, 임대주택법 바뀌어요",
-      "published_at": "2026-08-20",
+      "policy_id": "국토교통부-2026-11-17-a56b2a65",
+      "title": "리모델링 동의율이 75%에서 70%로 낮아져요",
+      "published_at": "2026-11-17",
       "sectors": [
         "건설"
       ],
@@ -183,32 +183,38 @@
         "건설": "긍정"
       },
       "impact": "보통",
-      "novelty": "신규",
-      "stage": "의결·통과"
+      "novelty": "확대",
+      "stage": "의결·통과",
+      "figures": [
+        {
+          "label": "동의율",
+          "value": "75%→70%"
+        }
+      ]
     },
     {
-      "effective_date": "2027-01",
-      "date_exact": false,
-      "policy_id": "금융위원회-2026-10-23-f753044a",
-      "title": "금융회사 부동산 대출 규제 강화, 렌탈 쉬워져요",
-      "published_at": "2026-10-23",
+      "effective_date": "2027-01-01",
+      "date_exact": true,
+      "policy_id": "국토교통부-2026-08-12-0440678d",
+      "title": "청년 월세 공제 한도 1,200만원으로 늘려요",
+      "published_at": "2026-08-12",
       "sectors": [
-        "건설"
+        "자동차"
       ],
       "directions": {
-        "건설": "부정"
+        "자동차": "긍정"
       },
       "impact": "보통",
       "novelty": "신규",
       "stage": "발표",
       "figures": [
         {
-          "label": "대출한도",
-          "value": "30%"
+          "label": "한도",
+          "value": "1,000만원→1,200만원"
         },
         {
-          "label": "합산한도",
-          "value": "50%"
+          "label": "공제율",
+          "value": "17%"
         }
       ]
     },
@@ -241,35 +247,9 @@
     {
       "effective_date": "2027-01-01",
       "date_exact": true,
-      "policy_id": "국토교통부-2026-08-12-0440678d",
-      "title": "청년 월세 공제 한도 1,200만원으로 늘려요",
-      "published_at": "2026-08-12",
-      "sectors": [
-        "자동차"
-      ],
-      "directions": {
-        "자동차": "긍정"
-      },
-      "impact": "보통",
-      "novelty": "신규",
-      "stage": "발표",
-      "figures": [
-        {
-          "label": "한도",
-          "value": "1,000만원→1,200만원"
-        },
-        {
-          "label": "공제율",
-          "value": "17%"
-        }
-      ]
-    },
-    {
-      "effective_date": "2027-01-01",
-      "date_exact": true,
-      "policy_id": "국토교통부-2026-11-17-a56b2a65",
-      "title": "리모델링 동의율이 75%에서 70%로 낮아져요",
-      "published_at": "2026-11-17",
+      "policy_id": "국토교통부-2026-08-20-af3e4509",
+      "title": "낡은 건물 리모델링, 임대주택법 바뀌어요",
+      "published_at": "2026-08-20",
       "sectors": [
         "건설"
       ],
@@ -277,14 +257,8 @@
         "건설": "긍정"
       },
       "impact": "보통",
-      "novelty": "확대",
-      "stage": "의결·통과",
-      "figures": [
-        {
-          "label": "동의율",
-          "value": "75%→70%"
-        }
-      ]
+      "novelty": "신규",
+      "stage": "의결·통과"
     },
     {
       "effective_date": "2027-01",
@@ -313,6 +287,32 @@
         {
           "label": "보조단가",
           "value": "300만 원"
+        }
+      ]
+    },
+    {
+      "effective_date": "2027-01",
+      "date_exact": false,
+      "policy_id": "금융위원회-2026-10-23-f753044a",
+      "title": "금융회사 부동산 대출 규제 강화, 렌탈 쉬워져요",
+      "published_at": "2026-10-23",
+      "sectors": [
+        "건설"
+      ],
+      "directions": {
+        "건설": "부정"
+      },
+      "impact": "보통",
+      "novelty": "신규",
+      "stage": "발표",
+      "figures": [
+        {
+          "label": "대출한도",
+          "value": "30%"
+        },
+        {
+          "label": "합산한도",
+          "value": "50%"
         }
       ]
     },
