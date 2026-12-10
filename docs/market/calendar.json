@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T22:05:36.420332+09:00",
-  "today": "2026-12-10",
+  "updated_at": "2026-12-11T00:15:54.566837+09:00",
+  "today": "2026-12-11",
   "upcoming_days": 180,
   "momentum_days": 28,
   "upcoming": [
@@ -368,9 +368,9 @@
   "momentum": [
     {
       "sector": "건설",
-      "count": 6,
+      "count": 5,
       "high": 1,
-      "positive": 6,
+      "positive": 5,
       "negative": 0,
       "mixed": 0,
       "policies": [
@@ -406,13 +406,6 @@
           "policy_id": "국토교통부-2026-11-17-a56b2a65",
           "title": "리모델링 동의율이 75%에서 70%로 낮아져요",
           "published_at": "2026-11-17",
-          "impact": "보통",
-          "direction": "긍정"
-        },
-        {
-          "policy_id": "국토교통부-2026-11-12-fab86313",
-          "title": "공공재개발 수수료, 3%에서 1%로 낮아져요",
-          "published_at": "2026-11-12",
           "impact": "보통",
           "direction": "긍정"
         }
