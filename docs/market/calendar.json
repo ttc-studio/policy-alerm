@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T23:39:07.149442+09:00",
-  "today": "2026-12-11",
+  "updated_at": "2026-12-12T02:57:18.057194+09:00",
+  "today": "2026-12-12",
   "upcoming_days": 180,
   "momentum_days": 28,
   "upcoming": [
@@ -111,28 +111,6 @@
         {
           "label": "분양가",
           "value": "25%"
-        }
-      ]
-    },
-    {
-      "effective_date": "2026-12-11",
-      "date_exact": true,
-      "policy_id": "정책브리핑-2026-12-10-9a263bc2",
-      "title": "민간 주택공급 현장, 인허가·금융 한곳에서 도와요",
-      "published_at": "2026-12-10",
-      "sectors": [
-        "건설"
-      ],
-      "directions": {
-        "건설": "긍정"
-      },
-      "impact": "보통",
-      "novelty": "확대",
-      "stage": "발표",
-      "figures": [
-        {
-          "label": "권역",
-          "value": "8개"
         }
       ]
     },
@@ -414,23 +392,6 @@
           "title": "리모델링 동의율이 75%에서 70%로 낮아져요",
           "published_at": "2026-11-17",
           "impact": "보통",
-          "direction": "긍정"
-        }
-      ]
-    },
-    {
-      "sector": "반도체",
-      "count": 1,
-      "high": 1,
-      "positive": 1,
-      "negative": 0,
-      "mixed": 0,
-      "policies": [
-        {
-          "policy_id": "중소벤처기업부-2026-11-13-00f45fcf",
-          "title": "중소기업도 메가프로젝트 공급망에 들어갈 기회가 생겨요",
-          "published_at": "2026-11-13",
-          "impact": "높음",
           "direction": "긍정"
         }
       ]
