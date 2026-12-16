@@ -59,10 +59,7 @@ def test_keeps_body_when_all_attachments_fail():
         assert main._with_attachment_text("본문", "api-url", "hwp", "https://x") == "본문"
 
 
-def test_run_fails_when_sources_collect_nothing(tmp_path, monkeypatch):
-    """14일 조회에서 0건이면 수집원 고장이다. CI가 초록불로 넘어가지 않게 실패로 끝낸다."""
-    import pytest
-
+def _run_empty(tmp_path, monkeypatch):
     class Empty:
         SOURCE = "empty"
 
@@ -74,5 +71,30 @@ def test_run_fails_when_sources_collect_nothing(tmp_path, monkeypatch):
     monkeypatch.setattr(main, "load_seen", lambda: set())
     monkeypatch.setattr(main, "save_seen", lambda seen: None)
     monkeypatch.setattr(main, "PENDING_FILE", tmp_path / "pending.json")
+    monkeypatch.setattr(main, "ZERO_STREAK_FILE", tmp_path / "health.json")
+    monkeypatch.setattr(main, "write_calendar", lambda: None)
+    main.run("morning")
+
+
+def test_run_tolerates_zero_until_streak_limit(tmp_path, monkeypatch):
+    """data.go.kr 일시 장애로 0건인 실행은 연속 ZERO_STREAK_LIMIT회 전까지 실패 처리하지 않는다."""
+    import json
+    for i in range(1, main.ZERO_STREAK_LIMIT):
+        _run_empty(tmp_path, monkeypatch)
+        assert json.loads((tmp_path / "health.json").read_text())["zero_streak"] == i
+
+
+def test_run_fails_when_zero_streak_reaches_limit(tmp_path, monkeypatch):
+    """0건이 계속되면 수집원 고장이다(2026-09 API 폐지). CI가 초록불로 넘어가지 않게 실패로 끝낸다."""
+    import pytest
+    (tmp_path / "health.json").write_text('{"zero_streak": %d}' % (main.ZERO_STREAK_LIMIT - 1))
     with pytest.raises(SystemExit, match="수집 0건"):
-        main.run("morning")
+        _run_empty(tmp_path, monkeypatch)
+
+
+def test_zero_streak_resets_when_collected(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(main, "ZERO_STREAK_FILE", tmp_path / "health.json")
+    (tmp_path / "health.json").write_text('{"zero_streak": 3}')
+    assert main._update_zero_streak(5) == 0
+    assert json.loads((tmp_path / "health.json").read_text())["zero_streak"] == 0

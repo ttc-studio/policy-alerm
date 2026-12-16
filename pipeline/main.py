@@ -25,6 +25,10 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; PolicyBot/1.0)"}
 # 사용자가 알림을 탭했을 때 "정책을 불러올 수 없습니다"가 뜬다. 그래서 크롤·발행(run)과
 # 알림(notify)을 분리해 CI가 docs/를 push한 뒤에만 알림을 보낸다.
 PENDING_FILE = Path("pipeline/pending_notify.json")
+# 연속으로 0건 수집된 실행 수. data.go.kr은 Actions에서 몇 시간씩 타임아웃을 내다가 회복하곤 해서(2026-12)
+# 한 번의 0건으로는 실패 처리하지 않고, 이 횟수 이상 이어질 때만 실패로 끝낸다.
+ZERO_STREAK_FILE = Path("pipeline/fetch_health.json")
+ZERO_STREAK_LIMIT = 4  # 30분 cron이지만 실제로는 약 1시간 간격 → 대략 3~5시간 연속이면 알림
 CDN_BASE = "https://ttc-studio.github.io/policy-alerm/"
 
 
@@ -174,10 +178,27 @@ def run(batch: str) -> None:
 
     # 조회 기간(14일) 전체에서 0건이면 "오늘 소식 없음"이 아니라 수집원이 고장 난 것이다.
     # 2026-09 API 폐지 때 CI가 초록불인 채로 8일간 알림이 끊겼다. 실패로 끝내 GitHub이 메일로 알리게 한다.
+    streak = _update_zero_streak(collected)
     if collected == 0:
-        raise SystemExit("수집 0건: 정책 API 응답·키·엔드포인트를 확인하세요")
+        if streak >= ZERO_STREAK_LIMIT:
+            raise SystemExit(f"수집 0건 {streak}회 연속: 정책 API 응답·키·엔드포인트를 확인하세요")
+        print(f"::warning::수집 0건 ({streak}/{ZERO_STREAK_LIMIT}회 연속). 일시 장애로 보고 이번 실행은 실패 처리하지 않음")
 
     print(f"완료: {len(new_items)}건 처리됨 (알림은 push 후 notify 단계에서 발송)")
+
+
+def _update_zero_streak(collected: int) -> int:
+    """연속 0건 횟수를 갱신해 반환한다. 수집되면 0으로 초기화.
+    값이 바뀔 때만 파일을 쓴다(매 실행 커밋이 생기지 않도록)."""
+    prev = 0
+    try:
+        prev = int(json.loads(ZERO_STREAK_FILE.read_text(encoding="utf-8")).get("zero_streak", 0))
+    except Exception:
+        pass
+    streak = prev + 1 if collected == 0 else 0
+    if streak != prev or not ZERO_STREAK_FILE.exists():
+        ZERO_STREAK_FILE.write_text(json.dumps({"zero_streak": streak}) + "\n", encoding="utf-8")
+    return streak
 
 
 def _write_pending(new_items: list[tuple[PolicyItem, str]]) -> None:
