@@ -2,6 +2,7 @@ import html
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone, timedelta
 
 import requests
@@ -150,6 +151,38 @@ def _strip_html(raw_html: str) -> str:
     return _clean_noise(html.unescape(text))
 
 
+# data.go.kr 게이트웨이는 Actions에서 간헐적으로 connect timeout·연결 끊김을 낸다(2026-12).
+# 대부분 수십 초 안에 회복되므로 몇 번 재시도한다.
+_RETRY_DELAYS = (5, 15, 30)
+
+
+def _is_transient(e: requests.RequestException) -> bool:
+    if isinstance(e, (requests.ConnectionError, requests.Timeout)):
+        return True
+    # 5xx는 게이트웨이 일시 장애. 4xx는 키·파라미터 문제라 재시도해도 소용없다.
+    resp = getattr(e, "response", None)
+    return resp is not None and resp.status_code >= 500
+
+
+def _get_with_retry(url: str, params: dict, timeout: float = 30) -> requests.Response:
+    for attempt in range(len(_RETRY_DELAYS) + 1):
+        try:
+            resp = requests.get(url, params=params, headers=HEADERS, timeout=timeout)
+            resp.raise_for_status()
+            return resp
+        except requests.RequestException as e:
+            if attempt == len(_RETRY_DELAYS) or not _is_transient(e):
+                raise
+            delay = _RETRY_DELAYS[attempt]
+            print(f"  일시 오류, {delay}초 후 재시도 ({attempt + 1}/{len(_RETRY_DELAYS)}): {type(e).__name__}", file=sys.stderr)
+            time.sleep(delay)
+    raise AssertionError("unreachable")
+
+
+def _redact(msg: str, key: str) -> str:
+    return msg.replace(key, "***") if key else msg
+
+
 class PolicyBriefingApiCrawler:
     """정책브리핑 정책뉴스 OpenAPI 크롤러 — 부동산, 고용, 창업, 육아, 교육, 복지, 금융 7개 카테고리 수집."""
 
@@ -175,17 +208,24 @@ class PolicyBriefingApiCrawler:
         while days_done < self.lookback_days:
             end = now - timedelta(days=days_done)
             start = end - timedelta(days=2)  # 3일(포함) 윈도우
-            resp = requests.get(
-                POLICY_NEWS_API,
-                params={
-                    "serviceKey": key,
-                    "startDate": start.strftime("%Y%m%d"),
-                    "endDate": end.strftime("%Y%m%d"),
-                },
-                headers=HEADERS,
-                timeout=30,
-            )
-            resp.raise_for_status()
+            try:
+                resp = _get_with_retry(
+                    POLICY_NEWS_API,
+                    params={
+                        "serviceKey": key,
+                        "startDate": start.strftime("%Y%m%d"),
+                        "endDate": end.strftime("%Y%m%d"),
+                    },
+                )
+            except requests.RequestException as e:
+                # 재시도까지 실패했으면 게이트웨이가 내려간 것이라 남은(더 오래된) 윈도우도 실패한다.
+                # 거기서 멈추되 이미 받은 윈도우 결과는 살린다. 하나도 못 받았으면
+                # 수집 0건이 되어 main.run()이 실패로 끝낸다.
+                print(
+                    f"  [{start.strftime('%m/%d')}~{end.strftime('%m/%d')}] 요청 실패, 남은 기간 건너뜀: {_redact(str(e), key)}",
+                    file=sys.stderr,
+                )
+                break
             soup = BeautifulSoup(resp.text, "xml")
             result_code = soup.find("resultCode")
             if result_code and result_code.get_text(strip=True) != "0":

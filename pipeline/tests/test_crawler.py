@@ -90,3 +90,56 @@ def test_is_new_policy():
     seen = {"existing_hash"}
     assert is_new_policy("existing_hash", seen) is False
     assert is_new_policy("new_hash", seen) is True
+
+
+class _Resp:
+    def __init__(self, status=200, text=SAMPLE_XML):
+        self.status_code = status
+        self.text = text
+
+    def raise_for_status(self):
+        import requests
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code}", response=self)
+
+
+def _patch_get(monkeypatch, outcomes):
+    """outcomes를 순서대로 돌려주거나(응답) 던진다(예외). 호출 횟수를 기록한다."""
+    import pipeline.crawler as c
+    calls = []
+
+    def fake_get(*args, **kwargs):
+        calls.append(kwargs.get("params"))
+        o = outcomes[min(len(calls) - 1, len(outcomes) - 1)]
+        if isinstance(o, Exception):
+            raise o
+        return o
+
+    monkeypatch.setattr(c.requests, "get", fake_get)
+    monkeypatch.setattr(c.time, "sleep", lambda s: None)
+    monkeypatch.setenv("DATA_GO_KR_KEY", "k")
+    return calls
+
+
+def test_fetch_retries_transient_connection_error(monkeypatch):
+    import requests
+    calls = _patch_get(monkeypatch, [requests.ConnectTimeout("t"), _Resp()])
+    items = PolicyBriefingApiCrawler(lookback_days=3).fetch()
+    assert len(calls) == 2
+    assert len(items) == 1
+
+
+def test_fetch_does_not_retry_4xx(monkeypatch):
+    calls = _patch_get(monkeypatch, [_Resp(status=401)])
+    items = PolicyBriefingApiCrawler(lookback_days=3).fetch()
+    assert len(calls) == 1
+    assert items == []
+
+
+def test_fetch_keeps_earlier_windows_and_stops_after_persistent_failure(monkeypatch):
+    import requests
+    # 첫 윈도우 성공, 두 번째 윈도우는 재시도 포함 계속 실패 → 남은 윈도우는 요청하지 않는다
+    calls = _patch_get(monkeypatch, [_Resp()] + [requests.ConnectionError("down")] * 10)
+    items = PolicyBriefingApiCrawler(lookback_days=14).fetch()
+    assert len(items) == 1
+    assert len(calls) == 1 + 4  # 1회 성공 + (1회 + 재시도 3회)

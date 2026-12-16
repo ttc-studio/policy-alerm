@@ -24,6 +24,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 커밋하는 단계가 둘이다(데이터 커밋, if: always()인 알림 상태 커밋). 파이프라인이 실패하면
+      # 앞 단계가 건너뛰어지므로 identity는 여기서 한 번 설정해야 뒤 단계가 exit 128로 죽지 않는다.
+      - name: Configure git identity
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -59,8 +66,6 @@ jobs:
 
       - name: Commit and push updated data
         run: |
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git config user.name "github-actions[bot]"
           git add docs/ pipeline/seen_policies.json pipeline/pending_notify.json
           git diff --staged --quiet || git commit -m "chore: update policy data [skip ci]"
           git push
