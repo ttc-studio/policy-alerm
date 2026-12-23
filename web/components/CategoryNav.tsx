@@ -9,6 +9,7 @@ import { SUBSCRIBABLE_CATEGORIES } from "@/lib/categoryMeta";
 const TABS = [
   { href: "/", label: "전체" },
   { href: "/apply/", label: "신청 안내" },
+  { href: "/guide/", label: "가이드" },
   ...SUBSCRIBABLE_CATEGORIES.map((c) => ({
     href: `/category/${encodeURIComponent(c.key)}/`,
     label: c.key,
@@ -43,7 +44,8 @@ export function CategoryNav() {
         className="no-scrollbar relative mx-auto flex max-w-6xl overflow-x-auto px-2 sm:px-4"
       >
         {TABS.map((t) => {
-          const active = normalize(t.href) === current;
+          const href = normalize(t.href);
+          const active = href === current || (href === "/guide" && current.startsWith("/guide/"));
           return (
             <Link
               key={t.href}

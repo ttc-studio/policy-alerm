@@ -5,6 +5,8 @@ import { displayTitle, formatDate } from "@/lib/format";
 import { HomeClient } from "@/components/HomeClient";
 import { Featured } from "@/components/Featured";
 import { Upcoming } from "@/components/Upcoming";
+import { GuideList } from "@/components/GuideList";
+import { GUIDES } from "@/lib/guides";
 
 export default function HomePage() {
   const policies = getAllPolicies();
@@ -31,6 +33,18 @@ export default function HomePage() {
 
       <Featured items={featured} />
       <Upcoming items={getUpcoming()} />
+
+      <section aria-labelledby="guide-title" className="mb-12">
+        <div className="mb-4 flex items-baseline justify-between gap-4">
+          <h2 id="guide-title" className="section-title">
+            생활 가이드
+          </h2>
+          <Link href="/guide/" className="shrink-0 text-sm font-bold text-seal hover:underline">
+            모두 보기
+          </Link>
+        </div>
+        <GuideList items={GUIDES.slice(0, 3)} heading="h3" />
+      </section>
 
       {apply.length > 0 && (
         <section aria-labelledby="apply-title" className="mb-12">

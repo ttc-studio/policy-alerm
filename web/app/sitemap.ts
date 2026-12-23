@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getArchivedPolicies, getAllSources } from "@/lib/policies";
 import { CATEGORY_LIST } from "@/lib/categoryMeta";
+import { GUIDES, guideUrl } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -35,6 +36,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/apply/`, changeFrequency: "daily", priority: 0.8 },
   ];
 
+  const guideUrls: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/guide/`, changeFrequency: "weekly", priority: 0.8 },
+    ...GUIDES.map((g) => ({
+      url: `${SITE_URL}${guideUrl(g.slug)}`,
+      lastModified: new Date(g.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+  ];
+
   const staticUrls: MetadataRoute.Sitemap = [
     "/about",
     "/privacy",
@@ -48,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1 },
     ...marketUrl,
+    ...guideUrls,
     ...staticUrls,
     ...categoryUrls,
     ...sourceUrls,
