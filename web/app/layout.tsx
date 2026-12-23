@@ -49,7 +49,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   alternates: { canonical: "/" },
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
-  other: { "google-adsense-account": "ca-pub-4710152968528474" },
+  other: {
+    "google-adsense-account": "ca-pub-4710152968528474",
+    // 네이버 서치어드바이저 소유 확인(jungcheck.kr). 지우면 확인이 풀린다.
+    "naver-site-verification": "e738a2cc92167b2bc75816b37cc30d2fe7b494a6",
+  },
 };
 
 export const viewport: Viewport = {
