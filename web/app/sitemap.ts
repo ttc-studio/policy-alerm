@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 시장 모아보기는 정책이 들어올 때마다 바뀐다.
   const marketUrl: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/market/`, changeFrequency: "daily", priority: 0.7 },
+    { url: `${SITE_URL}/apply/`, changeFrequency: "daily", priority: 0.8 },
   ];
 
   const staticUrls: MetadataRoute.Sitemap = [

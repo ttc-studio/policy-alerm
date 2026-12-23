@@ -21,7 +21,7 @@ export function GooglePlayBadge({ size = "md" }: { size?: "sm" | "md" }) {
       href={PLAY_STORE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Google Play에서 정책알람 앱 다운로드"
+      aria-label="Google Play에서 정책 알리미 앱 다운로드"
       className={`inline-flex items-center rounded-lg bg-black text-white transition hover:bg-neutral-800 ${
         sm ? "gap-1.5 px-2.5 py-1" : "gap-2.5 px-4 py-2"
       }`}

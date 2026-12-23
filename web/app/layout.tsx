@@ -4,13 +4,21 @@ import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import { Header } from "@/components/Header";
 import { MobileTabBar } from "@/components/MobileTabBar";
-import { SITE_DESC, SITE_NAME, SITE_URL } from "@/lib/site";
+import { CategoryNav } from "@/components/CategoryNav";
+import {
+  DISCLAIMER,
+  OFFICIAL_SOURCE_URL,
+  SITE_DESC,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+} from "@/lib/site";
 import { GooglePlayBadge } from "@/components/GooglePlayBadge";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — 정부 정책·지원금 알리미`,
+    default: `${SITE_NAME} - ${SITE_TAGLINE}`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESC,
@@ -25,7 +33,7 @@ export const metadata: Metadata = {
     "복지 지원금",
     "고용 정책",
     "정책브리핑",
-    "정책알람",
+    "정책 알리미",
   ],
   authors: [{ name: SITE_NAME }],
   openGraph: {
@@ -33,12 +41,12 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "ko_KR",
     url: SITE_URL,
-    title: `${SITE_NAME} — 정부 정책·지원금 알리미`,
+    title: `${SITE_NAME} - ${SITE_TAGLINE}`,
     description: SITE_DESC,
-    images: [{ url: "/og-default.png", width: 1200, height: 630, alt: SITE_NAME }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE_NAME }],
   },
   // 카카오톡/X/페이스북은 1200x630 가로 이미지를 큰 카드로 렌더한다 — 링크 클릭률에 직결.
-  twitter: { card: "summary_large_image", images: ["/og-default.png"] },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   alternates: { canonical: "/" },
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
   other: { "google-adsense-account": "ca-pub-4710152968528474" },
@@ -63,7 +71,7 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
         />
       </head>
-      <body className="min-h-full bg-paper text-ink">
+      <body className="min-h-full bg-surface text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -71,7 +79,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: SITE_NAME,
-              alternateName: "정책 알리미",
+              alternateName: ["정책알리미", "정책알람"],
               url: SITE_URL,
               inLanguage: "ko-KR",
               description: SITE_DESC,
@@ -91,25 +99,36 @@ export default function RootLayout({
         />
         <AuthProvider>
           <Header />
-          <main className="mx-auto min-h-[70vh] w-full max-w-5xl px-4 pb-24 pt-6 sm:px-6 md:pb-16 md:pt-8">
+          <CategoryNav />
+          <main className="mx-auto min-h-[70vh] w-full max-w-6xl px-4 pb-24 pt-8 sm:px-6 md:pb-16 md:pt-12">
             {children}
           </main>
           <footer className="border-t border-rule bg-surface pb-24 md:pb-10">
-            <div className="mx-auto max-w-5xl px-4 py-10 text-center sm:px-6">
+            <div className="mx-auto max-w-6xl px-4 py-10 text-center sm:px-6">
               <p className="mb-3 text-sm font-medium text-muted">
                 앱으로 새 정책 알림을 가장 먼저 받아보세요
               </p>
               <div className="flex justify-center">
                 <GooglePlayBadge size="md" />
               </div>
-              <nav className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs font-medium text-muted">
+              <nav className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-medium text-muted">
                 <Link href="/about" className="hover:text-seal">소개</Link>
                 <Link href="/privacy" className="hover:text-seal">개인정보처리방침</Link>
-                <Link href="/contact" className="hover:text-seal">문의</Link>
+                <Link href="/contact" className="hover:text-seal">문의·광고 제휴</Link>
               </nav>
-              <p className="mt-3 text-xs text-faint">
-                © 2026 정책알람 · 정부 정책 보도자료 아카이브 · 데이터 출처 정책브리핑
+              <p className="mx-auto mt-5 max-w-2xl break-keep text-[0.82rem] leading-relaxed text-faint">
+                {DISCLAIMER} 정책 정보의 공식 출처는{" "}
+                <a
+                  href={OFFICIAL_SOURCE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-muted underline"
+                >
+                  대한민국 정책브리핑
+                </a>
+                입니다.
               </p>
+              <p className="mt-2 text-[0.82rem] text-faint">© 2026 {SITE_NAME}</p>
             </div>
           </footer>
           <MobileTabBar />

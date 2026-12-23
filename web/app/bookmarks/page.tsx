@@ -7,7 +7,7 @@ import { LoginGate } from "@/components/LoginGate";
 import { resolveBookmarks } from "@/lib/bookmarkResolver";
 import { CategoryIcon } from "@/components/icons";
 import { CommentCount } from "@/components/CommentCount";
-import { formatDate } from "@/lib/format";
+import { displayTitle, formatDate } from "@/lib/format";
 import type { PolicyDetail } from "@/lib/types";
 
 export default function BookmarksPage() {
@@ -65,7 +65,7 @@ function BookmarkList() {
             <CommentCount policyId={p.id} className="ml-auto" />
           </div>
           <h3 className="line-clamp-2 break-keep font-semibold leading-snug text-ink transition group-hover:text-seal">
-            {p.title}
+            {displayTitle({ title: p.title, easy_title: p.summary?.easy_title })}
           </h3>
         </Link>
       ))}

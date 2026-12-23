@@ -3,14 +3,15 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getPolicy, getPolicyIds, getRelatedPolicies } from "@/lib/policies";
 import { fileMeta } from "@/lib/categoryMeta";
-import { CategoryIcon, DownloadIcon, ExternalLinkIcon } from "@/components/icons";
-import { formatDate } from "@/lib/format";
+import { DownloadIcon, ExternalLinkIcon } from "@/components/icons";
+import { displayTitle, formatDate } from "@/lib/format";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { ShareButton } from "@/components/ShareButton";
 import { CommentSection } from "@/components/CommentSection";
 import { RelatedPolicies } from "@/components/RelatedPolicies";
 import { AppInstallCta } from "@/components/AppInstallCta";
+import { CategoryTag } from "@/components/PolicyCard";
 import { Seal } from "@/components/Seal";
 import { MarketImpact } from "@/components/MarketImpact";
 
@@ -38,23 +39,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const p = getPolicy(decodeURIComponent(id));
   if (!p) return { title: "정책을 찾을 수 없습니다" };
-  const desc = p.summary?.what_changed ?? p.title;
+  const desc = p.summary?.what_changed || p.title;
+  const title = displayTitle({ title: p.title, easy_title: p.summary?.easy_title });
   const url = `${SITE_URL}/policy/${encodeURIComponent(p.id)}/`;
   return {
-    title: p.title,
+    title,
     description: desc.slice(0, 160),
     alternates: { canonical: url },
     openGraph: {
       type: "article",
-      title: p.title,
+      title,
       description: desc.slice(0, 160),
       url,
       siteName: SITE_NAME,
       locale: "ko_KR",
       publishedTime: p.published_at,
-      images: [{ url: "/og-default.png", width: 1200, height: 630, alt: SITE_NAME }],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE_NAME }],
     },
-    twitter: { card: "summary_large_image", images: ["/og-default.png"] },
+    twitter: { card: "summary_large_image", images: ["/og.png"] },
   };
 }
 
@@ -63,6 +65,7 @@ export default async function PolicyPage({ params }: Props) {
   const p = getPolicy(decodeURIComponent(id));
   if (!p) notFound();
 
+  const title = displayTitle({ title: p.title, easy_title: p.summary?.easy_title });
   const file = fileMeta(p.file_type);
   const related = getRelatedPolicies(p.id, p.category, p.source);
   // 기존 발행분에는 용어가 최대 43개까지 들어 있어 화면에서도 상한을 건다.
@@ -70,11 +73,17 @@ export default async function PolicyPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: p.title,
+    headline: title,
+    alternativeHeadline: p.title,
+    inLanguage: "ko-KR",
+    isAccessibleForFree: true,
+    // 요약은 이 사이트가 만든다. 정부 기관을 발행자로 적으면 사칭으로 읽힌다.
+    isBasedOn: p.source_url,
     datePublished: p.published_at,
     articleSection: p.category,
-    publisher: { "@type": "GovernmentOrganization", name: p.source },
-    description: p.summary?.what_changed ?? p.title,
+    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    description: p.summary?.what_changed || p.title,
     mainEntityOfPage: `${SITE_URL}/policy/${encodeURIComponent(p.id)}/`,
   };
   const faq = p.summary?.faq ?? [];
@@ -92,7 +101,8 @@ export default async function PolicyPage({ params }: Props) {
       : null;
 
   return (
-    <article className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-2xl lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12">
+    <article className="min-w-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -107,12 +117,8 @@ export default async function PolicyPage({ params }: Props) {
       {/* 헤더 카드: 분류·발행일 + 제목 + 부처 + 액션 */}
       <header className="card p-5 sm:p-7">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <Link
-            href={`/category/${encodeURIComponent(p.category)}`}
-            className="inline-flex items-center gap-1 rounded-lg bg-seal-soft px-2 py-1 text-xs font-bold text-seal transition hover:bg-seal hover:text-white"
-          >
-            <CategoryIcon cat={p.category} className="h-3.5 w-3.5" />
-            {p.category}
+          <Link href={`/category/${encodeURIComponent(p.subcategory || p.category)}`}>
+            <CategoryTag p={p} />
           </Link>
           <time className="text-xs font-medium text-faint">
             발행 {formatDate(p.published_at)}
@@ -120,8 +126,13 @@ export default async function PolicyPage({ params }: Props) {
         </div>
 
         <h1 className="break-keep text-[1.45rem] font-extrabold leading-[1.4] tracking-tight text-ink sm:text-[1.7rem]">
-          {p.title}
+          {title}
         </h1>
+        {title !== p.title && (
+          <p className="mt-2 break-keep text-[0.92rem] leading-relaxed text-faint">
+            보도자료 제목: {p.title}
+          </p>
+        )}
 
         {p.source ? (
           <Link
@@ -282,10 +293,12 @@ export default async function PolicyPage({ params }: Props) {
 
       <AppInstallCta category={p.category} />
 
-      <RelatedPolicies items={related} />
-
       <CommentSection policyId={p.id} />
     </article>
+    <aside className="lg:sticky lg:top-24 lg:self-start">
+      <RelatedPolicies items={related} />
+    </aside>
+    </div>
   );
 }
 

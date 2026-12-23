@@ -6,6 +6,8 @@ export interface PolicyItem {
   category: string;
   subcategory: string;
   title: string;
+  /** 파이프라인이 만든 쉬운 제목. 앱과 웹 모두 이 제목을 먼저 보여준다. */
+  easy_title?: string;
   source?: string;
   published_at: string;
   summary_preview: string;
@@ -19,6 +21,7 @@ export interface PolicyIndex {
 }
 
 export interface PolicySummary {
+  easy_title?: string;
   what_changed: string;
   who_is_affected: string;
   when_effective?: string | null;

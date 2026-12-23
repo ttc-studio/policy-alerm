@@ -22,6 +22,24 @@ export const CATEGORY_LIST: CategoryMeta[] = [
   { key: "금융", emoji: "📈", full: "금융 / 투자" },
 ];
 
+// 분야 묶음별 색. 카드 표지·배지가 같은 규칙을 쓴다: 주거=파랑, 일=주황, 생활=초록, 금융=자주.
+export interface CategoryTone {
+  soft: string;
+  ink: string;
+}
+const HOUSING: CategoryTone = { soft: "#e4edfd", ink: "#1746b8" };
+const WORK: CategoryTone = { soft: "#fdecd6", ink: "#8f4300" };
+const LIFE: CategoryTone = { soft: "#dcf2e7", ink: "#0b5f46" };
+const MONEY: CategoryTone = { soft: "#f6e4f0", ink: "#7a2a66" };
+const TONES: Record<string, CategoryTone> = {
+  고용: WORK, 창업: WORK,
+  복지: LIFE, 육아: LIFE, 교육: LIFE,
+  금융: MONEY,
+};
+export function catTone(key: string): CategoryTone {
+  return TONES[key] ?? HOUSING;
+}
+
 // "전체" 필터를 제외한 구독 가능한 카테고리.
 export const SUBSCRIBABLE_CATEGORIES = CATEGORY_LIST.slice(1);
 

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { PolicyDetail } from "@/lib/types";
 import { fileMeta } from "@/lib/categoryMeta";
-import { formatDate, sanitizeSummary } from "@/lib/format";
+import { displayTitle, formatDate, sanitizeSummary } from "@/lib/format";
 import { CategoryIcon, DownloadIcon, ExternalLinkIcon } from "./icons";
 import { CDN_BASE } from "@/lib/site";
 import { BookmarkButton } from "./BookmarkButton";
@@ -101,7 +101,7 @@ export function PolicyCdnFallback() {
         </div>
 
         <h1 className="break-keep text-[1.45rem] font-extrabold leading-[1.4] tracking-tight text-ink sm:text-[1.7rem]">
-          {p.title}
+          {displayTitle({ title: p.title, easy_title: s?.easy_title })}
         </h1>
 
         {p.source ? (

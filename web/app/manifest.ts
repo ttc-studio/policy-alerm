@@ -1,16 +1,16 @@
 import type { MetadataRoute } from "next";
-import { SITE_DESC, SITE_NAME } from "@/lib/site";
+import { SITE_DESC, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — 정부 정책·지원금 알리미`,
+    name: `${SITE_NAME} - ${SITE_TAGLINE}`,
     short_name: SITE_NAME,
     description: SITE_DESC,
     start_url: "/",
     display: "standalone",
-    background_color: "#f4f6fb",
+    background_color: "#ffffff",
     theme_color: "#1d4ed8",
     lang: "ko",
     icons: [

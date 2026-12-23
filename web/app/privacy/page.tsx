@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_HOST, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "개인정보처리방침",
@@ -23,12 +23,12 @@ export default function PrivacyPage() {
       <h1 className="mb-4 text-2xl font-bold text-ink">개인정보처리방침</h1>
 
       <p className="text-sm text-muted">
-        서비스명: 정책알람 (Policy Alarm) · 운영자: 개인 개발자 (jysm8689@gmail.com) · 시행일:
+        서비스명: {SITE_NAME} (Policy Alarm) · 운영자: 개인 개발자 (jysm8689@gmail.com) · 시행일:
         2026년 12월 3일
       </p>
       <p className="mt-3">
-        정책알람(이하 “서비스”)은 이용자의 개인정보를 중요하게 여기며, 개인정보 보호법 등 관련
-        법령을 준수합니다. 본 방침은 웹사이트(policy-alerm.web.app) 이용에 적용됩니다.
+        {SITE_NAME}(이하 “서비스”)은 이용자의 개인정보를 중요하게 여기며, 개인정보 보호법 등 관련
+        법령을 준수합니다. 본 방침은 웹사이트({SITE_HOST}) 이용에 적용됩니다.
       </p>
 
       <Section title="1. 수집하는 개인정보 항목과 목적">

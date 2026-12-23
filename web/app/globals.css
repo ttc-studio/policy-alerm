@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 /* =============================================================
- * 정책알람 웹 디자인 시스템 — 토스류 클린 UI
- * 연회색 캔버스(#f2f4f6) 위에 흰색 라운드 카드(그림자 분리), 토스블루
- * (#3182f6) 액센트, Pretendard 볼드 타이포. 모바일은 하단 탭바로 앱처럼.
+ * 정책 알리미 웹 디자인 시스템 — 정책 미디어
+ * 흰 바탕 + 얇은 괘선, 앱 아이콘의 파랑(#1d4ed8)과 종의 노랑(#ffc531).
+ * 사진 대신 제목 속 핵심 숫자를 크게 쓴다. 모바일은 하단 탭바 유지.
  *
  * 토큰 이름은 유지하되(컴포넌트 클래스 보존) 값만 새 팔레트로 매핑한다:
  *   ink → gray900, ink-soft → gray800, muted → gray700, faint → gray500,
  *   rule/rule-strong → 옅은 구분선, paper → 캔버스 회색, surface → 흰 카드,
- *   seal/seal-ink/seal-soft → 토스블루 / hover / 연블루 틴트
+ *   seal/seal-ink/seal-soft → 브랜드 파랑 / hover / 연파랑
  * ============================================================= */
 @theme {
   /* 배경 / 면 */
-  --color-paper: #f2f4f6; /* 캔버스 회색 */
+  --color-paper: #f4f5f7; /* 옅은 면(칩·버튼) */
   --color-surface: #ffffff; /* 카드 흰색 */
   --color-muted-bg: #f2f4f6;
 
@@ -26,10 +26,11 @@
   --color-rule: #eaedf0;
   --color-rule-strong: #d9dee3;
 
-  /* 강조 — 토스블루 */
-  --color-seal: #3182f6;
-  --color-seal-ink: #1b64da;
-  --color-seal-soft: #e8f3ff;
+  /* 강조 — 앱 아이콘의 파랑과 종의 노랑 */
+  --color-seal: #1d4ed8;
+  --color-seal-ink: #173ea9;
+  --color-seal-soft: #e9effd;
+  --color-bell: #ffc531;
   --color-danger: #f04452;
 
   /* 카드 그림자 */
@@ -44,7 +45,7 @@
 }
 
 html {
-  background: var(--color-paper);
+  background: var(--color-surface);
   color: var(--color-ink-soft);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -63,17 +64,34 @@ body {
 }
 
 /* ---- 흰색 라운드 카드 ---- */
-.card {
-  background: var(--color-surface);
-  border-radius: 1.25rem;
-  box-shadow: var(--shadow-card);
+/* 레이어에 넣어야 bg-* 같은 유틸리티로 덮어쓸 수 있다. */
+@layer components {
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: 0.875rem;
+  }
 }
 .card-hover {
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.16s ease;
 }
 .card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-ink);
+}
+
+/* ---- 포커스 ---- */
+:focus-visible {
+  outline: 2px solid var(--color-seal);
+  outline-offset: 2px;
+}
+
+/* ---- 홈 섹션 제목 ---- */
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
 }
 
 /* ---- 가로 스크롤 칩 줄 — 스크롤바 숨김 ---- */

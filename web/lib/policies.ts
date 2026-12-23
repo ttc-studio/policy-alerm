@@ -19,8 +19,16 @@ export function getAllPolicies(): PolicyItem[] {
   return index.items ?? [];
 }
 
+let archiveCache: PolicyItem[] | null = null;
+
 // 전체(아카이브) 정책 — SEO용 정적 페이지/사이트맵 생성에 사용 (연도별 archive/{year}.json 병합).
+// 상세 페이지마다 불리므로 한 번만 읽고, 호출부가 정렬해도 되도록 복사본을 준다.
 export function getArchivedPolicies(): PolicyItem[] {
+  archiveCache ??= loadArchive();
+  return [...archiveCache];
+}
+
+function loadArchive(): PolicyItem[] {
   const indexFile = path.join(ARCHIVE_DIR, "index.json");
   if (!fs.existsSync(indexFile)) return getAllPolicies();
   const { years } = JSON.parse(fs.readFileSync(indexFile, "utf-8")) as {

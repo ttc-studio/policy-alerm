@@ -27,7 +27,20 @@ export function sanitizeSummary(s: PolicySummary): PolicySummary {
   return s;
 }
 
+/** 쉬운 제목이 있으면 그것을, 없으면 보도자료 원제목을 보여준다. */
+export function displayTitle(p: { title: string; easy_title?: string }): string {
+  return p.easy_title?.trim() || p.title;
+}
+
+/** 목록용 요약. 파이프라인이 잘린 글 끝에 붙이는 "..." 가 "요...." 로 보이지 않게 다듬는다. */
+export function displayPreview(text: string): string {
+  return text.replace(/([.!?])\s*\.{3}$/, "$1").replace(/\s*\.{3}$/, "…");
+}
+
 export function formatDate(iso: string): string {
+  // 발행일은 한국 시간 문자열이다. Date 로 바꾸면 빌드 서버(UTC)에서 하루 밀릴 수 있어 그대로 읽는다.
+  const kst = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (kst) return `${kst[1]}.${kst[2]}.${kst[3]}`;
   const d = new Date(iso);
   if (isNaN(d.getTime())) return iso;
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(

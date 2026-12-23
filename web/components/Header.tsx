@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "./AuthProvider";
 import { GooglePlayBadge } from "./GooglePlayBadge";
 import { SITE_NAME } from "@/lib/site";
+import { SearchIcon } from "./icons";
 
 const NAV = [
   { href: "/market", label: "시장" },
@@ -20,7 +21,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-rule bg-surface/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center gap-2 px-4 sm:h-16 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:h-16 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           {/* 앱 대표 아이콘을 그대로 사용 (Android 런처 아이콘과 동일). */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -36,7 +37,19 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        {/* 어느 페이지에서든 홈의 전체 검색(?q=)으로 보낸다. 모바일은 돋보기 링크. */}
+        <form action="/" method="get" role="search" className="relative ml-4 hidden w-64 lg:block">
+          <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+          <input
+            type="search"
+            name="q"
+            aria-label="전체 정책 검색"
+            placeholder="정책 검색"
+            className="w-full rounded-full bg-paper py-2 pl-10 pr-4 text-[0.95rem] text-ink placeholder:text-faint"
+          />
+        </form>
+
+        <nav aria-label="내 메뉴" className="ml-auto flex items-center gap-1.5 sm:gap-2">
           {/* 메인 네비 — 모바일은 하단 탭바가 담당 */}
           <div className="hidden items-center md:flex">
             {NAV.map((n) => {
@@ -56,6 +69,14 @@ export function Header() {
               );
             })}
           </div>
+
+          <Link
+            href="/#latest"
+            aria-label="정책 검색"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-paper lg:hidden"
+          >
+            <SearchIcon className="h-5 w-5" />
+          </Link>
 
           <span className="hidden sm:block">
             <GooglePlayBadge size="sm" />

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { DISCLAIMER, SITE_NAME, SITE_URL } from "@/lib/site";
 import { GooglePlayBadge } from "@/components/GooglePlayBadge";
 
 export const metadata: Metadata = {
   title: "서비스 소개",
-  description: `${SITE_NAME}은 부동산·청약·대출·복지·고용 등 정부 정책 보도자료를 모아 핵심만 요약해 제공하는 서비스입니다.`,
+  description: `${SITE_NAME}는 부동산·청약·대출·복지·고용 등 정부 정책 보도자료를 모아 핵심만 요약해 제공하는 서비스입니다.`,
   alternates: { canonical: `${SITE_URL}/about/` },
 };
 
@@ -12,11 +12,11 @@ export default function AboutPage() {
   return (
     <article className="card mx-auto max-w-2xl p-6 sm:p-10">
       <p className="doc-eyebrow mb-2">서비스 소개</p>
-      <h1 className="mb-6 text-2xl font-bold text-ink">정책알람이란</h1>
+      <h1 className="mb-6 text-2xl font-bold text-ink">{SITE_NAME} 소개</h1>
 
       <div className="flex flex-col gap-5 text-[0.975rem] leading-[1.8] text-ink-soft">
         <p>
-          <strong className="text-ink">정책알람</strong>은 부동산·청약·대출·복지·고용·창업·육아
+          <strong className="text-ink">{SITE_NAME}</strong>는 부동산·청약·대출·복지·고용·창업·육아
           등 일상에 직접 영향을 주는 <strong className="text-ink">정부 정책 보도자료</strong>를
           한 곳에 모아, 핵심만 알기 쉽게 요약해 전하는 서비스입니다. 흩어져 있는 부처별 발표를
           매일 자동으로 수집해 분야별로 정리하고, 새로운 정책이 나오면 가장 먼저 알려드립니다.
@@ -34,6 +34,7 @@ export default function AboutPage() {
 
         <div>
           <h2 className="mb-2 font-bold text-ink">참고해 주세요</h2>
+          <p className="mb-2">{DISCLAIMER}</p>
           <p>
             제공되는 정책 정보는 정부 공개자료를 수집·요약·가공한 것으로 <strong className="text-ink">법적
             효력이 없습니다</strong>. 정확한 내용과 신청 자격·기한 등은 반드시 각 부처의 원문을 확인하시기

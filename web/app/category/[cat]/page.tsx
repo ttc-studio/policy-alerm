@@ -4,7 +4,7 @@ import { getCategoryPolicies } from "@/lib/policies";
 import { CATEGORY_LIST, catMeta } from "@/lib/categoryMeta";
 import { categoryIntro } from "@/lib/categoryIntro";
 import { SITE_URL } from "@/lib/site";
-import { PolicyCard } from "@/components/PolicyCard";
+import { PolicyGrid } from "@/components/PolicyGrid";
 import { CategoryIcon } from "@/components/icons";
 
 export const dynamicParams = false;
@@ -52,11 +52,7 @@ export default async function CategoryPage({ params }: Props) {
         )}
         <p className="mt-3 text-xs font-medium text-faint">수록 {policies.length}건</p>
       </section>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
-        {policies.map((p) => (
-          <PolicyCard key={p.id} p={p} />
-        ))}
-      </div>
+      <PolicyGrid items={policies} />
       {policies.length === 0 && (
         <p className="py-16 text-center text-sm text-muted">
           이 분류에는 아직 정책이 없습니다.

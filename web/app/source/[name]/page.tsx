@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllSources, getSourcePolicies } from "@/lib/policies";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { PolicyCard } from "@/components/PolicyCard";
+import { PolicyGrid } from "@/components/PolicyGrid";
 import { BuildingIcon } from "@/components/icons";
 
 export const dynamicParams = false;
@@ -45,11 +45,7 @@ export default async function SourcePage({ params }: Props) {
         </p>
         <p className="mt-3 text-xs font-medium text-faint">수록 {policies.length}건</p>
       </section>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
-        {policies.map((p) => (
-          <PolicyCard key={p.id} p={p} />
-        ))}
-      </div>
+      <PolicyGrid items={policies} />
     </>
   );
 }
