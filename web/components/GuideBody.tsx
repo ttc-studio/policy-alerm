@@ -45,7 +45,7 @@ export function GuideBlockView({ block }: { block: GuideBlock }) {
       </thead>
       <tbody>
         {block.rows.map((row) => (
-          <tr key={row[0]} className="border-b border-rule align-top">
+          <tr key={row.join("|")} className="border-b border-rule align-top">
             <th scope="row" className="break-keep py-3 pr-3 font-semibold text-muted">
               {row[0]}
             </th>
