@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T23:43:33.402998+09:00",
-  "today": "2026-12-28",
+  "updated_at": "2026-12-29T00:37:55.910080+09:00",
+  "today": "2026-12-29",
   "upcoming_days": 180,
   "momentum_days": 28,
   "upcoming": [
@@ -472,23 +472,6 @@
           "published_at": "2026-12-07",
           "impact": "높음",
           "direction": "긍정"
-        }
-      ]
-    },
-    {
-      "sector": "증권",
-      "count": 1,
-      "high": 1,
-      "positive": 0,
-      "negative": 0,
-      "mixed": 1,
-      "policies": [
-        {
-          "policy_id": "금융위원회-2026-11-30-1ee90cd6",
-          "title": "증시 급변동에 대비해 증안펀드 자금이 들어가요",
-          "published_at": "2026-11-30",
-          "impact": "높음",
-          "direction": "혼재"
         }
       ]
     }
