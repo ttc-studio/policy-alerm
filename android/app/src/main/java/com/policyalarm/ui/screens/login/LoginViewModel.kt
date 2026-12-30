@@ -42,7 +42,6 @@ class LoginViewModel(
                     userRepo.saveUserSettings(
                         fcmToken = fcmToken,
                         subscribedCategories = listOf("부동산", "청약", "대출", "세금"),
-                        notificationSchedule = "both",
                     )
                     ensureProfileForNewUser(isNewUser = true)
                 } else {

@@ -50,7 +50,6 @@ fun OnboardingScreen(
     vm: OnboardingViewModel = viewModel(),
 ) {
     val selected by vm.selected.collectAsStateWithLifecycle()
-    val schedule by vm.schedule.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     val c = LocalAppColors.current
 
@@ -114,14 +113,14 @@ fun OnboardingScreen(
             }
 
             Spacer(Modifier.height(14.dp))
-            Text("알림 받을 시간", color = c.fgStrong, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            // 발송 시각은 서버(functions/index.js)가 정한다: 낮에는 바로, 22~09시는 09시에 묶어서.
+            Text("알림은 이렇게 보내드려요", color = c.fgStrong, fontSize = 14.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
-            Text("정책은 보통 평일 오전·오후에 발표돼요", color = c.fgSubtle, fontSize = 12.5.sp)
-            Spacer(Modifier.height(12.dp))
-            com.policyalarm.ui.components.Segmented(
-                value = schedule,
-                options = listOf("morning" to "오전 9시", "evening" to "오후 6시", "both" to "둘 다"),
-                onChange = vm::setSchedule,
+            Text(
+                "새 정책이 나오면 바로 알려드려요.\n밤 10시 이후에 나온 정책은 아침 9시에 모아서 보내요.",
+                color = c.fgSubtle,
+                fontSize = 12.5.sp,
+                lineHeight = 19.sp,
             )
             Spacer(Modifier.height(20.dp))
         }

@@ -232,44 +232,6 @@ fun AppSwitch(on: Boolean, onChange: (Boolean) -> Unit) {
     }
 }
 
-/** Segmented control (알림 시간 선택). */
-@Composable
-fun Segmented(
-    value: String,
-    options: List<Pair<String, String>>, // value to label
-    onChange: (String) -> Unit,
-) {
-    val c = LocalAppColors.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(c.bgMuted)
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        options.forEach { (v, label) ->
-            val on = v == value
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(40.dp)
-                    .clip(RoundedCornerShape(7.dp))
-                    .background(if (on) c.bgSurface else Color.Transparent)
-                    .clickable { onChange(v) },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    label,
-                    color = if (on) c.accent else c.fgMuted,
-                    fontSize = 13.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-        }
-    }
-}
-
 /** 흰색 라운드 카드 — 웹 .card 와 동일하게 옅은 그림자로 면을 분리(테두리 없음). */
 @Composable
 fun SurfaceCard(

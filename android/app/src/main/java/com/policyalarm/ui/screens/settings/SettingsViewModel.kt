@@ -20,7 +20,6 @@ data class SettingsUiState(
     val subscribedSectors: Set<String> = emptySet(),
     /** 선택할 수 있는 업종 목록(CDN market/sectors.json). 불러오지 못하면 비어 있고 섹션을 숨긴다. */
     val availableSectors: List<SectorInfo> = emptyList(),
-    val notificationSchedule: String = "both",
     val userName: String = "사용자",
     val userEmail: String = "",
     val nickname: String = "",
@@ -66,7 +65,6 @@ class SettingsViewModel(
             @Suppress("UNCHECKED_CAST")
             var categories = (settings?.get("subscribed_categories") as? List<String>)
                 ?.toSet() ?: emptySet()
-            val schedule = settings?.get("notification_schedule") as? String ?: "both"
             @Suppress("UNCHECKED_CAST")
             val sectors = (settings?.get("subscribed_sectors") as? List<String>)?.toSet() ?: emptySet()
 
@@ -82,7 +80,6 @@ class SettingsViewModel(
             _uiState.value = _uiState.value.copy(
                 subscribedCategories = categories,
                 subscribedSectors = sectors,
-                notificationSchedule = schedule,
                 userName = userRepo.displayName() ?: "사용자",
                 userEmail = userRepo.email() ?: "",
                 nickname = nickname,
@@ -100,13 +97,6 @@ class SettingsViewModel(
         _uiState.value = _uiState.value.copy(subscribedCategories = next)
         viewModelScope.launch {
             runCatching { userRepo.updateSubscribedCategories(next.toList()) }
-        }
-    }
-
-    fun setSchedule(schedule: String) {
-        _uiState.value = _uiState.value.copy(notificationSchedule = schedule)
-        viewModelScope.launch {
-            runCatching { userRepo.updateNotificationSchedule(schedule) }
         }
     }
 

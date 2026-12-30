@@ -16,13 +16,11 @@ class UserRepository(
     suspend fun saveUserSettings(
         fcmToken: String,
         subscribedCategories: List<String>,
-        notificationSchedule: String,
     ) {
         db.collection("users").document(uid).set(
             mapOf(
                 "fcm_token" to fcmToken,
                 "subscribed_categories" to subscribedCategories,
-                "notification_schedule" to notificationSchedule,
             )
         ).await()
     }
@@ -66,11 +64,6 @@ class UserRepository(
     suspend fun updateSubscribedSectors(sectors: List<String>) {
         db.collection("users").document(uid)
             .set(mapOf("subscribed_sectors" to sectors), SetOptions.merge()).await()
-    }
-
-    suspend fun updateNotificationSchedule(schedule: String) {
-        db.collection("users").document(uid)
-            .update("notification_schedule", schedule).await()
     }
 
     suspend fun saveBookmark(policyId: String) {
