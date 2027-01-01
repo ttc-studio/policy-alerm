@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T18:29:13.764479+09:00",
-  "today": "2027-01-01",
+  "updated_at": "2027-01-02T02:09:00.748956+09:00",
+  "today": "2027-01-02",
   "upcoming_days": 180,
   "momentum_days": 28,
   "upcoming": [
@@ -139,48 +139,6 @@
       ]
     },
     {
-      "effective_date": "2027-01-01",
-      "date_exact": true,
-      "policy_id": "국토교통부-2026-08-12-0440678d",
-      "title": "청년 월세 공제 한도 1,200만원으로 늘려요",
-      "published_at": "2026-08-12",
-      "sectors": [
-        "자동차"
-      ],
-      "directions": {
-        "자동차": "긍정"
-      },
-      "impact": "보통",
-      "novelty": "신규",
-      "stage": "발표",
-      "figures": [
-        {
-          "label": "한도",
-          "value": "1,000만원→1,200만원"
-        },
-        {
-          "label": "공제율",
-          "value": "17%"
-        }
-      ]
-    },
-    {
-      "effective_date": "2027-01-01",
-      "date_exact": true,
-      "policy_id": "국토교통부-2026-08-20-af3e4509",
-      "title": "낡은 건물 리모델링, 임대주택법 바뀌어요",
-      "published_at": "2026-08-20",
-      "sectors": [
-        "건설"
-      ],
-      "directions": {
-        "건설": "긍정"
-      },
-      "impact": "보통",
-      "novelty": "신규",
-      "stage": "의결·통과"
-    },
-    {
       "effective_date": "2027-01",
       "date_exact": false,
       "policy_id": "정책브리핑-2026-12-22-88ace3d6",
@@ -229,28 +187,6 @@
         {
           "label": "합산한도",
           "value": "50%"
-        }
-      ]
-    },
-    {
-      "effective_date": "2027-01-01",
-      "date_exact": true,
-      "policy_id": "국토교통부-2026-11-17-a56b2a65",
-      "title": "리모델링 동의율이 75%에서 70%로 낮아져요",
-      "published_at": "2026-11-17",
-      "sectors": [
-        "건설"
-      ],
-      "directions": {
-        "건설": "긍정"
-      },
-      "impact": "보통",
-      "novelty": "확대",
-      "stage": "의결·통과",
-      "figures": [
-        {
-          "label": "동의율",
-          "value": "75%→70%"
         }
       ]
     },
